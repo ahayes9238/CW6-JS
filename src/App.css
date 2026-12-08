@@ -32,3 +32,6 @@ body { margin: 0; background: #edf3ed; color: var(--ink); font: 16px/1.5 system-
 .empty { padding: 20px 0; }
 footer { text-align: center; color: #435e4b; padding: 24px 0; font-size: 14px; }
 @media (max-width: 650px) { .market-app { padding: 20px 14px; } .workspace { grid-template-columns: 1fr; } .hero { padding: 24px; } .hero h1 { font-size: 34px; } }
+
+.reset-filters { min-height: 44px; padding: 9px 14px; border: 1px solid #82998a; border-radius: 8px; background: white; color: var(--ink); font-weight: 600; }
+.reset-filters:hover { background: #e6f1e7; }

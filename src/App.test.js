@@ -30,3 +30,34 @@ test('search and category work independently and together', () => {
     fireEvent.change(search, { target: { value: 'an' } });
     expect(screen.getByText('2 of 6 items')).toBeTruthy();
 });
+
+
+test('filters commute and reset restores the original order', () => {
+    render(<App />);
+    const search = screen.getByLabelText('Search produce');
+    const names = () => screen.queryAllByRole('listitem').map(item => item.textContent);
+    const original = names();
+    const enter = value => fireEvent.change(search, { target: { value } });
+    const select = (current, next) => {
+        fireEvent.click(screen.getByRole('button', { name: current }));
+        fireEvent.click(screen.getByRole('menuitem', { name: next }));
+    };
+    const reset = () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+        expect(search.value).toBe('');
+        expect(screen.getByRole('button', { name: 'All' })).toBeTruthy();
+        expect(names()).toEqual(original);
+    };
+    for (const category of ['Fruit', 'Vegetables']) {
+        enter('app');
+        select('All', category);
+        expect(search.value).toBe('app');
+        const searchFirst = names();
+        expect(searchFirst).toHaveLength(category === 'Fruit' ? 1 : 0);
+        reset();
+        select('All', category);
+        enter('app');
+        expect(names()).toEqual(searchFirst);
+        reset();
+    }
+});

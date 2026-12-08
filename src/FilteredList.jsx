@@ -16,6 +16,10 @@ class FilteredList extends Component {
         this.setState({ type });
     };
 
+    resetFilters = () => {
+        this.setState({ search: '', type: 'All' });
+    };
+
     filterItem = item => {
         const searchMatch = item.name.toLowerCase().includes(this.state.search.toLowerCase());
         const typeMatch = this.state.type === 'All' || item.type === this.state.type;
@@ -42,6 +46,7 @@ class FilteredList extends Component {
                             <MenuItem eventKey="All">All</MenuItem>
                         </DropdownButton>
                     </div>
+                    <button className="reset-filters" type="button" onClick={this.resetFilters}>Reset filters</button>
                 </div>
                 <p className="results" role="status">{items.length} of {this.props.items.length} items</p>
                 {items.length === 0 ? <p className="empty">No produce matches your filters.</p> : <List items={items} />}
