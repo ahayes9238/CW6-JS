@@ -1,0 +1,17 @@
+CW-06: React Fundamentals
+Amyas Hayes
+
+1. Component Design & Reusability
+Breaking the page into smaller components makes it easier to work on. For example, List.jsx can display different items without needing to know how they were filtered. Counter.jsx can also be reused on another page without changing the rest of the app. Each component has its own job, which makes finding and fixing problems easier.
+
+2. State vs Props
+State is information that can change inside a component, while props are information passed down from another component. The counter uses state because its value changes every time the button is clicked. The produce list uses props because App.js passes the items to FilteredList. Using setState() lets React know when it needs to update the page.
+
+3. Asset Organization
+If the project grew to 50 components, I would organize the files by feature instead of keeping everything in one folder. I would keep related components, styles, and tests together. Shared images and styles would have their own folders so they could be reused without making extra copies.
+
+4. DOM vs Virtual DOM
+With regular JavaScript, I would have to find the counter element and update its text myself. With React, I update the count in state instead. React compares the new interface with the previous one and updates the parts of the actual DOM that need to change. This makes the code easier to manage, especially as the website grows.
+
+5. UI/UX Decisions
+I kept the design simple so the counter and filters are easy to find. The search field has a label, the dropdown shows the selected category, and the list tells the user when nothing matches. I also used clear contrast and visible keyboard focus. If I expanded the project, I would test it with a screen reader and more screen sizes.
